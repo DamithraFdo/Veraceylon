@@ -29,7 +29,7 @@ const cleanText = (value: unknown, maxLength: number) =>
   typeof value === 'string' ? value.replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, maxLength) : ''
 
 export async function POST(request: Request) {
-  const apiKey = process.env.CALLMEBOT_API_KEY?.trim()
+  const apiKey = process.env.CALLMEBOT_API_KEY?.trim() || ''
   if (!apiKey) {
     return NextResponse.json({ error: 'Order messaging is not configured yet. Please contact us directly.' }, { status: 503 })
   }
