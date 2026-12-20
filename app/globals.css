@@ -85,7 +85,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-
 .site-shell { min-height: 100vh; overflow: clip;   background: radial-gradient(ellipse at 71% 18%, color-mix(in srgb, var(--olive) 10%, transparent), transparent 38%), var(--background); }
 .topbar { height: 64px; padding: 0 clamp(18px, 4.4vw, 70px); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 20px; position: sticky; top: 0; z-index: 20; background: rgba(10, 22, 16, .94); backdrop-filter: blur(14px); }
 .brand { display: flex; align-items: center; gap: 9px; min-width: 190px; }
-.brand-mark { width: 38px; height: 38px; object-fit: cover; border-radius: 50%; mix-blend-mode: screen; }
+.brand-mark { width: 40px; height: 40px; object-fit: cover; border: 1px solid color-mix(in srgb, var(--gold) 34%, var(--line)); border-radius: 11px; mix-blend-mode: normal; box-shadow: 0 5px 16px color-mix(in srgb, var(--foreground) 12%, transparent); }
 .brand-copy { display: flex; flex-direction: column; gap: 3px; }
 .brand-copy strong { color: var(--gold); font: 500 14px/1 var(--font-serif), Georgia, serif; letter-spacing: .16em; }
 .brand-copy sup { font: 7px var(--font-sans), Arial, sans-serif; vertical-align: top; }
@@ -206,7 +206,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-
 .edition-image { position: relative; width: 100%; aspect-ratio: .87; display: block; overflow: hidden; padding: 0; border: 1px solid rgba(245,240,227,.1); background: radial-gradient(ellipse at 50% 40%, rgba(212,175,55,.14), rgba(15,33,23,.68) 65%); cursor: pointer; }
 .edition-image img { object-fit: cover; object-position: center 38%; mix-blend-mode: screen; opacity: .89; transition: transform .35s, opacity .35s; }
 .edition-image:hover img { transform: scale(1.05); opacity: 1; }
-.edition-view { position: absolute; right: 7px; bottom: 7px; z-index: 1; display: flex; align-items: center; gap: 4px; padding: 6px; color: var(--foreground); background: rgba(10,22,16,.84); font: 7px var(--font-mono), monospace; }
 .edition-meta { display: flex; justify-content: space-between; gap: 5px; margin-top: 13px; color: #a6ab9d; font: 7px var(--font-mono), monospace; }
 .edition-meta strong { color: #a6ab9d; font-weight: 400; }
 .edition-card h3 { min-height: 38px; margin: 10px 0 6px; color: var(--foreground); font: 500 17px/1.1 var(--font-serif), Georgia, serif; }
@@ -514,7 +513,6 @@ html, body, .site-shell { background: var(--background); color: var(--foreground
 .harvest-note span, .harvest-note p, .labs-info > span { color: var(--muted); }
 .edition-card { border-color: var(--line); }
 .edition-image { border-color: var(--line); background: #f7f8f4; }
-.edition-view { color: var(--foreground); background: rgba(255,255,255,.94); }
 .edition-bottom button { border-color: var(--gold); background: var(--surface); }
 .edition-bottom button:hover { color: var(--surface); background: var(--gold); }
 .heritage-stamp { color: var(--foreground); border-color: var(--gold); }
@@ -594,7 +592,7 @@ html, body, .site-shell { background: var(--background); color: var(--foreground
 .theme-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .topbar { background: color-mix(in srgb, var(--background) 84%, transparent); border-color: var(--line); }
 .header-cta, .button-primary, .stage-zoom, .stage-label, .edition-bottom button,
-.cart-empty button, .cart-continue, .edition-view {
+.cart-empty button, .cart-continue {
   backdrop-filter: blur(14px);
   box-shadow: 0 8px 24px rgba(11, 45, 17, .1);
 }
@@ -616,7 +614,6 @@ html, body, .site-shell { background: var(--background); color: var(--foreground
 }
 .edition-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--gold) 55%, var(--line)); box-shadow: 0 20px 42px rgba(11, 45, 17, .13); }
 .edition-image { flex: 0 0 auto; border: 1px solid var(--line); border-radius: 15px; background: color-mix(in srgb, var(--surface) 74%, transparent); }
-.edition-view { border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--background) 84%, transparent); }
 .edition-meta { margin: 2px 4px 0; color: var(--muted); font-size: 9px; }
 .edition-meta strong { color: var(--muted); }
 .edition-details { display: flex; flex: 1; flex-direction: column; gap: 8px; min-width: 0; padding: 0 4px 4px; }
@@ -697,7 +694,7 @@ html, body, .site-shell { background: var(--background); color: var(--foreground
 :root[data-theme='dark'] .labs-section h2, :root[data-theme='dark'] .edition-price-values strong,
 :root[data-theme='dark'] .cart-drawer, :root[data-theme='dark'] .cart-item-info > strong,
 :root[data-theme='dark'] .cart-checkout-form input, :root[data-theme='dark'] .stage-label,
-:root[data-theme='dark'] .stage-coordinate, :root[data-theme='dark'] .edition-view,
+:root[data-theme='dark'] .stage-coordinate,
 :root[data-theme='dark'] .dock-heading, :root[data-theme='dark'] .cart-empty h3 { color: var(--foreground); }
 :root[data-theme='dark'] .collection-film, :root[data-theme='dark'] .editions-section,
 :root[data-theme='dark'] .labs-section, :root[data-theme='dark'] .harvest-section { background: var(--background); }
@@ -711,7 +708,7 @@ html, body, .site-shell { background: var(--background); color: var(--foreground
 :root[data-theme='dark'] .cart-item, :root[data-theme='dark'] .cart-drawer,
 :root[data-theme='dark'] .quantity-control, :root[data-theme='dark'] .cart-checkout-form input,
 :root[data-theme='dark'] .stage-label, :root[data-theme='dark'] .stage-coordinate,
-:root[data-theme='dark'] .stage-zoom, :root[data-theme='dark'] .edition-view {
+:root[data-theme='dark'] .stage-zoom {
   background: color-mix(in srgb, var(--surface) 68%, transparent);
   border-color: var(--line);
 }
@@ -739,4 +736,52 @@ html, body, .site-shell { background: var(--background); color: var(--foreground
   .edition-bottom { align-items: stretch; flex-direction: column; gap: 9px; }
   .edition-bottom button { width: 100%; min-height: 40px; }
   .edition-card h3 { font-size: 19px; }
+}
+
+.topbar { background: color-mix(in srgb, var(--background) 78%, transparent); backdrop-filter: blur(20px); }
+.story-card {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--glass);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 14px 32px color-mix(in srgb, var(--foreground) 8%, transparent), inset 0 1px 0 color-mix(in srgb, var(--foreground) 8%, transparent);
+}
+.telemetry { border-radius: 16px; background: color-mix(in srgb, var(--surface) 58%, transparent); backdrop-filter: blur(18px); }
+.collection-dock { border-radius: 20px; background: color-mix(in srgb, var(--surface) 58%, transparent); backdrop-filter: blur(20px); }
+.dock-heading { border-radius: 999px; background: color-mix(in srgb, var(--surface) 78%, transparent); backdrop-filter: blur(16px); }
+.dock-card { border-color: var(--line); border-radius: 14px; background: color-mix(in srgb, var(--surface) 44%, transparent); backdrop-filter: blur(14px); }
+.dock-card:hover, .dock-card.is-active { border-color: color-mix(in srgb, var(--gold) 62%, var(--line)); background: color-mix(in srgb, var(--gold) 12%, transparent); }
+.harvest-note { border-radius: 18px; background: color-mix(in srgb, var(--surface) 58%, transparent); backdrop-filter: blur(18px); }
+.editions-section { background: color-mix(in srgb, var(--background) 92%, var(--surface)); }
+.edition-card { border: 1px solid var(--line); border-radius: 22px; background: color-mix(in srgb, var(--glass) 82%, transparent); backdrop-filter: blur(20px); }
+.edition-image { border-radius: 16px; background: color-mix(in srgb, var(--surface) 58%, transparent); backdrop-filter: blur(16px); }
+.edition-image[aria-pressed='true'] { border-color: var(--gold); box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 36%, transparent); }
+.edition-bottom { border-radius: 16px; background: color-mix(in srgb, var(--surface) 52%, transparent); backdrop-filter: blur(16px); }
+.labs-section { background: color-mix(in srgb, var(--surface) 56%, transparent); backdrop-filter: blur(18px); }
+.labs-info { padding: 14px; border: 1px solid var(--line); border-radius: 18px; background: var(--glass); backdrop-filter: blur(18px); }
+.cart-drawer { border-radius: 20px 0 0 20px; background: color-mix(in srgb, var(--background) 76%, var(--surface)); backdrop-filter: blur(24px); }
+.cart-item { border-radius: 14px; background: color-mix(in srgb, var(--surface) 52%, transparent); backdrop-filter: blur(16px); }
+.header-cta, .button-primary {
+  color: var(--button-fg);
+  border-color: color-mix(in srgb, var(--gold) 56%, var(--line));
+  background: color-mix(in srgb, var(--button-bg) 84%, transparent);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+.stage-zoom, .stage-label, .edition-bottom button, .cart-empty button, .cart-continue {
+  border-radius: 999px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--foreground) 9%, transparent);
+}
+.edition-bottom button { color: var(--foreground); border-color: color-mix(in srgb, var(--gold) 48%, var(--line)); background: color-mix(in srgb, var(--surface) 58%, transparent); }
+.cart-empty button, .cart-continue {
+  color: var(--button-fg);
+  border-color: color-mix(in srgb, var(--gold) 72%, var(--line));
+  background: color-mix(in srgb, var(--button-bg) 84%, transparent);
+}
+.cart-drawer .cart-close { backdrop-filter: blur(12px); }
+@media (max-width: 767px) {
+  .story-card { padding: 18px; }
+  .cart-drawer { border-radius: 20px 20px 0 0; }
 }
