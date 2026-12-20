@@ -29,7 +29,7 @@ const cleanText = (value: unknown, maxLength: number) =>
   typeof value === 'string' ? value.replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, maxLength) : ''
 
 export async function POST(request: Request) {
-  const apiKey = process.env.CALLMEBOT_API_KEY
+  const apiKey = process.env.CALLMEBOT_API_KEY?.trim()
   if (!apiKey) {
     return NextResponse.json({ error: 'Order messaging is not configured yet. Please contact us directly.' }, { status: 503 })
   }
@@ -58,6 +58,9 @@ export async function POST(request: Request) {
 
   const quantities = new Map<number, number>()
   for (const item of items) {
+    if (!item || typeof item !== 'object') {
+      return NextResponse.json({ error: 'One or more cart items are invalid.' }, { status: 400 })
+    }
     const index = item.productIndex
     const quantity = item.quantity
     if (!Number.isInteger(index) || typeof index !== 'number' || index < 0 || index >= 8 ||
@@ -106,9 +109,18 @@ export async function POST(request: Request) {
       signal: AbortSignal.timeout(12_000),
       cache: 'no-store',
     })
-    const responseText = await response.text()
-    if (!response.ok || /error|invalid|not authorized/i.test(responseText)) {
-      return NextResponse.json({ error: 'The order message could not be delivered. Please try again.' }, { status: 502 })
+    const responseText = (await response.text()).replace(/\s+/g, ' ').trim().slice(0, 1000)
+    const invalidApiKey = /api\s*key.{0,40}(invalid|not valid|unauthori[sz]ed)|(?:invalid|not valid).{0,30}api\s*key/i.test(responseText)
+    const rateLimited = /rate.?limit|message limit|quota|too many messages|maximum messages/i.test(responseText)
+    const providerRejected = /\b(error|invalid|failed|failure|not authorized|limit reached|quota)\b/i.test(responseText)
+
+    if (!response.ok || invalidApiKey || rateLimited || providerRejected) {
+      const error = invalidApiKey
+        ? 'CallMeBot rejected the API key. Check that CALLMEBOT_API_KEY contains the active key in your Vercel project settings.'
+        : rateLimited
+          ? 'CallMeBot has reached its message limit. Please try again later.'
+          : 'CallMeBot could not accept the order message. Please try again.'
+      return NextResponse.json({ error }, { status: 502 })
     }
 
     return NextResponse.json({ ok: true })

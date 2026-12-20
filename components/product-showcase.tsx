@@ -414,7 +414,7 @@ export function ProductShowcase({ products, content }: ProductShowcaseProps) {
     <main className="site-shell">
       <header className="topbar">
         <a className="brand" href="#experience" aria-label="Veracylon home">
-          <Image src="/veracylon-logo.png" alt="" width={190} height={190} priority className="brand-mark" />
+          <Image src={theme === 'dark' ? 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logogold-BMvkauDXLKq5hrCvE7KI8HI7AhDxtj.png' : 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logogreen-Zzwq5vvJix34dP9cdsNE5DAG88Ya9Y.png'} alt="" width={40} height={40} priority className="brand-mark" />
           <span className="brand-copy"><strong>VERACEYLON<sup>®</sup></strong><small>AUTHENTIC CEYLON FOODS</small></span>
         </a>
         <nav className="main-nav" aria-label="Main navigation">
@@ -519,9 +519,8 @@ export function ProductShowcase({ products, content }: ProductShowcaseProps) {
         <div className="edition-grid">
           {products.map((item, index) => (
             <article className="edition-card" key={item.image}>
-              <button className="edition-image" type="button" onClick={() => { selectProduct(index); document.querySelector('#experience')?.scrollIntoView({ behavior: 'smooth' }) }} aria-label={`View ${item.name} on stage`}>
+              <button className="edition-image" type="button" onClick={() => { selectProduct(index); document.querySelector('#experience')?.scrollIntoView({ behavior: 'smooth' }) }} aria-label={`Feature ${item.name} in the interactive stage`} aria-pressed={active === index}>
                 <Image src={item.image} alt={`${item.name} by Veracylon`} fill sizes="(max-width: 700px) 90vw, 24vw" />
-                <span className="edition-view">VIEW ON STAGE <ArrowUpRight size={13} /></span>
               </button>
               <div className="edition-meta"><span>0{index + 1} / {item.category.toUpperCase()}</span><strong>{item.weight}</strong></div>
               <div className="edition-details">
